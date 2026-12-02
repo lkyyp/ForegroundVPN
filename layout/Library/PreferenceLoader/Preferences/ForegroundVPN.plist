@@ -1,0 +1,9 @@
+{
+    entry = {
+        bundle = ForegroundVPNPrefs;
+        cell = PSLinkCell;
+        detail = FVPNRootController;
+        isController = 1;
+        label = ForegroundVPN;
+    };
+}

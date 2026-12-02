@@ -1,0 +1,9 @@
+Package: com.foregroundvpn.tweak
+Name: ForegroundVPN
+Version: 0.1.0
+Architecture: iphoneos-arm64
+Description: Toggle the selected system VPN based on the foreground app.
+Maintainer: ForegroundVPN Contributors
+Author: ForegroundVPN Contributors
+Section: Tweaks
+Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)

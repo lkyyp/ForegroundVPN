@@ -1,0 +1,8 @@
+{
+    CFBundleIdentifier = "com.foregroundvpn.prefs";
+    CFBundleExecutable = ForegroundVPNPrefs;
+    CFBundleName = ForegroundVPNPrefs;
+    CFBundlePackageType = BNDL;
+    CFBundleVersion = "1";
+    NSPrincipalClass = FVPNRootController;
+}
