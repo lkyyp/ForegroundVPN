@@ -1,0 +1,31 @@
+name: Build rootless deb
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Theos and packaging tools
+        run: |
+          brew install ldid dpkg
+          git clone --recursive https://github.com/theos/theos.git "$RUNNER_TEMP/theos"
+          echo "THEOS=$RUNNER_TEMP/theos" >> "$GITHUB_ENV"
+      - name: Install iPhoneOS SDK with Preferences stub
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse https://github.com/theos/sdks.git "$RUNNER_TEMP/sdks"
+          git -C "$RUNNER_TEMP/sdks" sparse-checkout set iPhoneOS16.5.sdk
+          mkdir -p "$THEOS/sdks"
+          cp -R "$RUNNER_TEMP/sdks/iPhoneOS16.5.sdk" "$THEOS/sdks/"
+      - name: Build and inspect package
+        run: |
+          make package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless SYSROOT="$THEOS/sdks/iPhoneOS16.5.sdk" SDKVERSION=16.5 INCLUDE_SDKVERSION=16.5
+          dpkg-deb -c packages/*.deb | tee package-list.txt
+          grep -F '/var/jb/Library/MobileSubstrate/DynamicLibraries/ForegroundVPN.dylib' package-list.txt
+          grep -F '/var/jb/Library/PreferenceBundles/ForegroundVPNPrefs.bundle/ForegroundVPNPrefs' package-list.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ForegroundVPN-rootless
+          path: packages/*.deb
+          if-no-files-found: error
