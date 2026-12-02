@@ -2,32 +2,23 @@
 #import "../Shared.h"
 #import <dlfcn.h>
 
-// Minimal declarations; the implementation is in Preferences.framework.
-@interface PSListController : UIViewController
-- (NSArray *)specifiers;
-@end
-@interface PSSpecifier : NSObject
-+ (instancetype)groupSpecifierWithName:(NSString *)name;
-+ (instancetype)preferenceSpecifierNamed:(NSString *)name target:(id)target
-    set:(SEL)setter get:(SEL)getter detail:(Class)detail cell:(NSInteger)cell edit:(Class)edit;
-- (void)setProperty:(id)value forKey:(NSString *)key;
-- (id)propertyForKey:(NSString *)key;
-@end
+#import <Preferences/PSListController.h>
+#import <Preferences/PSSpecifier.h>
+#import <Preferences/PSTableCell.h>
 
 @interface FVPNRootController : PSListController
-@property (nonatomic, strong) NSArray *rows;
 @end
 
 @implementation FVPNRootController
 - (PSSpecifier *)switchNamed:(NSString *)name key:(NSString *)key {
     PSSpecifier *row = [PSSpecifier preferenceSpecifierNamed:name target:self
-       set:@selector(saveValue:specifier:) get:@selector(readValue:) detail:Nil cell:6 edit:Nil];
+       set:@selector(saveValue:specifier:) get:@selector(readValue:) detail:Nil cell:PSSwitchCell edit:Nil];
     [row setProperty:key forKey:@"key"];
     return row;
 }
 
-- (NSArray *)specifiers {
-    if (self.rows) return self.rows;
+- (NSMutableArray *)specifiers {
+    if (_specifiers) return _specifiers;
     self.title = @"ForegroundVPN";
     NSDictionary *required = @{
         @"com.zhiliaoapp.musically": @"TikTok", @"com.seastar.turrit": @"Turrit",
@@ -69,8 +60,8 @@
     [rows addObject:[PSSpecifier groupSpecifierWithName:@"其他应用"]];
     for (NSString *identifier in [otherIDs sortedArrayUsingComparator:byName])
         [rows addObject:[self switchNamed:apps[identifier] key:identifier]];
-    self.rows = rows;
-    return rows;
+    _specifiers = rows;
+    return _specifiers;
 }
 
 - (id)readValue:(PSSpecifier *)row {
