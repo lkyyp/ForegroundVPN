@@ -1,9 +1,10 @@
 Package: com.foregroundvpn.tweak
 Name: ForegroundVPN
-Version: 0.1.1
+Version: 1.2
 Architecture: iphoneos-arm64
-Description: Toggle the selected system VPN based on the foreground app.
-Maintainer: ForegroundVPN Contributors
-Author: ForegroundVPN Contributors
+Description: 按前台应用自动开关系统 VPN。支持选择 VPN 管理软件与触发应用，适用于 Dopamine 无根越狱。
+Maintainer: Alex
+Author: Alex
+Homepage: https://lkyyp.github.io/
 Section: Tweaks
 Depends: mobilesubstrate, preferenceloader, firmware (>= 16.0)
