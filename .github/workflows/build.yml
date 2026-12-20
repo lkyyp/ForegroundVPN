@@ -7,6 +7,10 @@ jobs:
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - name: Test VPN manager selection
+        run: |
+          xcrun --sdk macosx clang -fobjc-arc -fblocks -framework Foundation Tests/ManagerSelectionTests.m -o "$RUNNER_TEMP/fvpn-tests"
+          "$RUNNER_TEMP/fvpn-tests"
       - name: Install Theos and packaging tools
         run: |
           brew install ldid dpkg
